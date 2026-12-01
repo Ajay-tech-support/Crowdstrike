@@ -1,0 +1,21 @@
+sources:
+  syslog_udp_1514:
+    type: syslog
+    mode: udp
+    port: 1514
+    bind: "0.0.0.0"
+    sink: ngsiem
+
+  paloalto_syslog:
+    type: syslog
+    mode: udp
+    port: 1514
+    bind: "0.0.0.0"
+    sink: ngsiem
+
+sinks:
+  ngsiem:
+    type: hec
+    proxy: none
+    token: "1fddd850e52f420aabab4a79cdae7409"
+    url: "https://ingest.us-2.crowdstrike.com/api/ingest/hec/aed623e0236a4fb6bd051cabb4a27d39/v1/services/collector"

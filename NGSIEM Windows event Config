@@ -1,0 +1,15 @@
+sources:
+  ad_security_events:
+    type: wineventlog
+    channels:
+      - name: Security
+      - name: Application
+      - name: system
+      - name: ForwardedEvents
+    sink: ngsiem_windows
+
+sinks:
+  ngsiem_windows:
+    type: hec
+    url: https://53155e65d2e14f338b561070e3f5694c.ingest.us-2.crowdstrike.com/services/collector
+    token: 0e205ecf26024e91abd88c519c8f8318

@@ -53,3 +53,24 @@ sinks:
     token: XXXXXXXX-XXXX-XXXX-XXXX-XXXXXXXXXXXX
     ## Replace with the "Ingest URL" on the FLC download page. It must include the "https://" at the beginning.
     url: https://your.logscale.cluster
+
+
+
+
+
+File Server :
+
+sinks:
+  ngsiem:
+    type: hec
+    url: https://7d529f50876f41e48b45bf75ca3473ac.ingest.us-2.crowdstrike.com/services/collector
+    token: ec3f359ec56d4b29bd1f3d4fb32bb483
+
+sources:
+  windows_file_server:
+    type: wineventlog
+    channels:
+      - name: Security
+      - name: System
+      - name: Application
+    sink: ngsiem

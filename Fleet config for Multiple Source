@@ -1,18 +1,34 @@
+sinks:
+  paloalto_ngsiem:
+    type: hec
+    url: https://ingest.us-2.crowdstrike.com/api/ingest/hec/5be22447838749848f73e726d848d90e/v1/services/collector
+    token: 72e90c9c0e1c4e908ff2848ca460f954
+
+  cisco_ngsiem:
+    type: hec
+    url: https://24af75ef6f4847348122d9ee0af34440.ingest.us-2.crowdstrike.com/services/collector
+    token: 7e46a9489aa449f5803ba563b2a408d6
+
+  ubuntu_ngsiem:
+    type: hec
+    url: https://c3cfafd36b804b5b80e6109dd70deca4.ingest.us-2.crowdstrike.com/services/collector
+    token: 6e2919aa894d4388ae4889edd6febea4
+
 sources:
-  fortigate_syslog:
+  paloalto_firewalls:
     type: syslog
     mode: udp
     port: 1514
-    sink: ngsiem
+    sink: paloalto_ngsiem
 
-  cisco_syslog:
+  cisco_switch:
     type: syslog
     mode: udp
-    port: 1515
-    sink: ngsiem
+    port: 1516
+    sink: cisco_ngsiem
 
-sinks:
-  ngsiem:
-    type: hec
-    token: 01a65d1ae395481c8bbd384848d8f4ca
-    url: https://1c6b79a49ef845cabaf14717c506edca.ingest.us-2.crowdstrike.com/services/collector
+  ubuntu_server:
+    type: syslog
+    mode: udp
+    port: 1517
+    sink: ubuntu_ngsiem
